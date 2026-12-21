@@ -1,12 +1,9 @@
 "use client";
 
-import { Check, Loader2 } from "lucide-react";
-import Link from "next/link";
+import { Clock, Loader2 } from "lucide-react";
+import { PromoPrice } from "@/components/paketler/promo-price";
 import { PLANS } from "@/lib/data/plans";
 import { useCorporateGuard } from "@/lib/auth/use-corporate-guard";
-
-const cardClassName =
-  "rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm";
 
 export default function PaketlerPage() {
   const guardStatus = useCorporateGuard();
@@ -24,92 +21,89 @@ export default function PaketlerPage() {
       <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6 lg:p-8">
         <h1 className="text-2xl font-bold text-[#0f2540]">Paketler</h1>
 
-        <section className="mt-6 rounded-2xl border border-[#036AAF]/20 bg-gradient-to-br from-[#eef4fa] to-white p-5 shadow-sm sm:p-6">
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-[#036AAF]">
-            TANITIM DÖNEMİ
-          </p>
-          <h2 className="mt-2 text-xl font-bold text-[#0f2540] sm:text-2xl">
-            Tüm paketler şu an ücretsiz
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#1a1a1a]/65">
-            İlan yayınlamak, başvuru almak ve adaylarla konuşmak için hiçbir
-            ücret alınmıyor. İlanını bu dönemde açarsan tanıtım süresi boyunca
-            ücretsiz kalır.
+        <section className="mt-6 rounded-2xl bg-gradient-to-br from-[#036AAF] to-[#0f2540] p-5 text-white shadow-sm sm:p-6">
+          <div className="flex items-center gap-2.5">
+            <Clock className="size-6 shrink-0 text-[#9ad4ff]" aria-hidden />
+            <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
+              Yakında
+            </h2>
+          </div>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85">
+            Paketler daha açılmadı. O zamana kadar ilan vermek ücretsiz. Açılınca
+            haklar aşağıda yazdığı gibi olacak.
           </p>
         </section>
 
-        <p className="mt-8 text-[11px] font-semibold tracking-[0.14em] text-neutral-500">
+        <p className="mt-8 text-[11px] font-semibold tracking-[0.14em] text-[#036AAF]/70">
           PAKETLER
         </p>
 
-        <div className="mt-3 grid gap-4 lg:grid-cols-3">
-          {PLANS.map((plan) => (
+        <div className="mt-3 grid gap-4 md:grid-cols-2">
+          {PLANS.map((plan, index) => (
             <article
               key={plan.id}
-              className={`relative flex flex-col ${
+              className={`flex flex-col rounded-2xl bg-white p-5 ${
                 plan.highlighted
-                  ? "rounded-2xl border-2 border-[#036AAF] bg-white p-5 shadow-md"
-                  : cardClassName
+                  ? "border-2 border-[#036AAF]/55 shadow-sm"
+                  : "border border-[#036AAF]/20 shadow-sm"
               }`}
             >
-              {plan.highlighted ? (
-                <span className="absolute -top-3 left-5 rounded-full bg-[#036AAF] px-3 py-1 text-[10px] font-bold tracking-[0.1em] text-white">
-                  POPÜLER
-                </span>
-              ) : null}
-
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="text-lg font-bold text-[#0f2540]">
-                    {plan.title}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-neutral-500">
-                    {plan.tagline}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-lg font-bold tracking-tight text-[#0f2540]">
+                      {plan.title}
+                    </h3>
+                    {plan.highlighted ? (
+                      <span className="rounded bg-[#036AAF] px-1.5 py-0.5 text-[9px] font-bold tracking-[0.08em] text-white">
+                        EN AVANTAJLI
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-1 text-xs text-neutral-500">{plan.tagline}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
-                  Ücretsiz
-                </span>
+
+                {plan.listPriceLabel ? (
+                  <PromoPrice
+                    priceLabel={plan.listPriceLabel}
+                    delayMs={520 + index * 140}
+                  />
+                ) : null}
               </div>
 
-              <ul className="mt-5 flex-1 space-y-2.5">
+              <div className="mt-4 flex-1 space-y-2.5 border-t border-neutral-100 pt-4">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#036AAF]/10">
-                      <Check
-                        className="size-3 text-[#036AAF]"
-                        strokeWidth={3}
-                        aria-hidden
-                      />
+                  <div
+                    key={feature.label}
+                    className="flex items-start justify-between gap-3 text-[13px] leading-snug"
+                  >
+                    <span className="text-neutral-500">{feature.label}</span>
+                    <span
+                      className={`shrink-0 text-right font-semibold ${
+                        feature.muted
+                          ? "text-neutral-400"
+                          : plan.highlighted
+                            ? "text-[#036AAF]"
+                            : "text-[#0f2540]"
+                      }`}
+                    >
+                      {feature.value}
                     </span>
-                    <span className="text-sm leading-relaxed text-[#1a1a1a]/75">
-                      {feature}
-                    </span>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
-              <p className="mt-5 rounded-xl bg-neutral-50 px-3.5 py-2.5 text-xs font-medium text-neutral-600 ring-1 ring-neutral-200/70">
-                {plan.listingCount} · şu an açık
+              <p className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-neutral-200/80 bg-neutral-50 py-3 text-sm font-semibold text-neutral-500">
+                <Clock className="size-3.5" aria-hidden />
+                Yakında
               </p>
-
-              <Link
-                href={`/paketler/odeme?paket=${plan.id}`}
-                className={`mt-4 inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                  plan.highlighted
-                    ? "bg-[#036AAF] text-white hover:bg-[#025a94]"
-                    : "border border-[#036AAF]/25 bg-white text-[#036AAF] hover:bg-[#036AAF]/5"
-                }`}
-              >
-                Satın Al
-              </Link>
             </article>
           ))}
         </div>
 
-        <p className="mt-8 text-sm leading-relaxed text-neutral-500">
-          Ücretli döneme geçmeden önce sizi önceden haberdar edeceğiz. O güne
-          kadar yayında olan ilanlarınız ücretsiz kalmaya devam eder.
+        <p className="mt-8 text-center text-sm leading-relaxed text-neutral-400">
+          Paketler açılmadan önce haber vereceğiz. O güne kadar ilan yayınlamak
+          ücretsiz kalır.
         </p>
       </main>
     </div>

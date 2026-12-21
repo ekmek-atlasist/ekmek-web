@@ -58,6 +58,80 @@
   }
 }
 
+@keyframes promo-strike {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes promo-old-settle {
+  to {
+    opacity: 0.72;
+    transform: translateY(-2px) scale(0.88);
+  }
+}
+
+@keyframes promo-zero-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.promo-price-strike {
+  position: absolute;
+  top: 55%;
+  left: -2px;
+  right: -2px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #036aaf;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: promo-strike 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: var(--promo-delay, 0ms);
+}
+
+.promo-price-old {
+  animation: promo-old-settle 0.35s ease-out both;
+  animation-delay: calc(var(--promo-delay, 0ms) + 0.5s);
+}
+
+.promo-price-zero {
+  opacity: 0;
+  animation: promo-zero-in 0.55s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+  animation-delay: calc(var(--promo-delay, 0ms) + 0.7s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-price-strike,
+  .promo-price-old,
+  .promo-price-zero {
+    animation: none;
+  }
+
+  .promo-price-strike {
+    transform: scaleX(1);
+  }
+
+  .promo-price-old {
+    opacity: 0.72;
+    transform: translateY(-2px) scale(0.88);
+  }
+
+  .promo-price-zero {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer utilities {
   .animate-marquee {
     animation: marquee 42s linear infinite;

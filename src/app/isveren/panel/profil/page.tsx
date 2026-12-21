@@ -622,12 +622,12 @@ export default function PanelProfilPage() {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="font-bold text-[#0f2540]">İlan Paketleri</p>
-            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
-              ÜCRETSİZ
+            <span className="rounded-full bg-[#036AAF]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#036AAF] ring-1 ring-[#036AAF]/20">
+              YAKINDA
             </span>
           </div>
           <p className="mt-1 text-sm text-neutral-500">
-            Tanıtım dönemi sürüyor — tüm paketler şu an açık
+            Paketler henüz açılmadı, ilan vermek ücretsiz
           </p>
         </div>
         <ChevronRight className="size-5 shrink-0 text-neutral-400" aria-hidden />
