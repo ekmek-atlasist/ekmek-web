@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
         source: "/.well-known/assetlinks.json",
         headers: jsonContentType,
       },
+      {
+        source: "/app-ads.txt",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "text/plain; charset=utf-8",
+          },
+        ],
+      },
     ];
   },
 };
